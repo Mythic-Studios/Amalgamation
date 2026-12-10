@@ -38,12 +38,12 @@ public abstract class Ability {
     /** Whether the HUD should list this ability. Client side; override for per-player unlocks. */
     public boolean isVisibleTo(net.minecraft.world.entity.player.Player player) { return true; }
 
-    /** Lang key: ability.<namespace>.<path> */
+    /** Lang key: ability.namespace.path */
     public Component name(Identifier id) {
         return Component.translatable(langKey(id));
     }
 
-    /** Lang key: ability.<namespace>.<path>.description */
+    /** Lang key: ability.namespace.path.description */
     public Component description(Identifier id) {
         return Component.translatable(langKey(id) + ".description");
     }
