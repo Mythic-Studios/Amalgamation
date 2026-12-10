@@ -5,6 +5,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import org.mythic_goose.amalgamation.api.abilities_v1.NeoForgeAbilities;
 import org.mythic_goose.amalgamation.api.attachment_v1.NeoForgeAttachmentPlatform;
 import org.mythic_goose.amalgamation.api.menu_v1.ExtendedMenuOpenPayload;
 import org.mythic_goose.amalgamation.api.networking_v1.NeoForgeNetworkPlatform;
@@ -27,7 +28,7 @@ public class Amalgamation {
         // Use NeoForge to bootstrap the Common mod.
         AmalgamationConstants.LOG.info("Hello NeoForge world!");
         AmalgamationCore.init();
-
+        NeoForgeAbilities.init(eventBus);
     }
 
     @SubscribeEvent

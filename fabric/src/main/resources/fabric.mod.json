@@ -16,6 +16,9 @@
     "entrypoints": {
         "main": [
             "org.mythic_goose.amalgamation.Amalgamation"
+        ],
+        "client": [
+            "org.mythic_goose.amalgamation.AmalgamationClient"
         ]
     },
     "mixins": [

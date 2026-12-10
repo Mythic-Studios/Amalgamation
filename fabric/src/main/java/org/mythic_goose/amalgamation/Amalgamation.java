@@ -1,6 +1,7 @@
 package org.mythic_goose.amalgamation;
 
 import net.fabricmc.api.ModInitializer;
+import org.mythic_goose.amalgamation.api.abilties_v1.FabricAbilities;
 
 public class Amalgamation implements ModInitializer {
 
@@ -14,5 +15,6 @@ public class Amalgamation implements ModInitializer {
         // Use Fabric to bootstrap the Common mod.
         AmalgamationConstants.LOG.info("Hello Fabric world!");
         AmalgamationCore.init();
+        FabricAbilities.init();
     }
 }

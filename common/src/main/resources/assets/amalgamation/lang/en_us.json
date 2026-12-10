@@ -1,0 +1,15 @@
+{
+  "key.category.amalgamation.abilities": "Abilities",
+  "key.amalgamation.ability_slot_1": "Ability Slot 1",
+  "key.amalgamation.ability_slot_2": "Ability Slot 2",
+  "key.amalgamation.ability_slot_3": "Ability Slot 3",
+  "key.amalgamation.ability_slot_4": "Ability Slot 4",
+  "key.amalgamation.ability_slot_5": "Ability Slot 5",
+
+  "ability.amalgamation.injection.applied": "Ability unlocked",
+  "ability.amalgamation.injection.nothing_new": "You already have these abilities",
+  "ability.amalgamation.injection.extracted": "Abilities extracted",
+  "ability.amalgamation.injection.nothing_to_extract": "You have no injected abilities",
+
+  "item.amalgamation.empty_injection": "Empty Injection"
+}

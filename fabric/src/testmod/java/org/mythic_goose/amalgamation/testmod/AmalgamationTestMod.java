@@ -23,6 +23,8 @@ public class AmalgamationTestMod implements ModInitializer {
 
         TestCreativeTab.init(new FabricCreativeTabRegistrar(MOD_ID));
 
+        ExampleAddon.init();
+
         PanelContext.init();
     }
 }

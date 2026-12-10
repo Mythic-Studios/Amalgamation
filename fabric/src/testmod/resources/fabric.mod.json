@@ -7,6 +7,9 @@
   "entrypoints": {
     "main": [
       "org.mythic_goose.amalgamation.testmod.AmalgamationTestMod"
+    ],
+    "abilityapi": [
+      "org.mythic_goose.amalgamation.testmod.ExampleAddon"
     ]
   },
   "depends": {
