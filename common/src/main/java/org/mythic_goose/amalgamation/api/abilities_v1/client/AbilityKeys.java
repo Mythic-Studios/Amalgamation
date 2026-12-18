@@ -6,7 +6,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 import org.mythic_goose.amalgamation.api.networking_v1.ClientPlayNetworking;
 
 import java.util.function.Consumer;
@@ -19,8 +18,13 @@ import java.util.function.Consumer;
 public final class AbilityKeys {
     public static final int SLOT_COUNT = 5;
     private static final int[] DEFAULT_KEYS = {
-            GLFW.GLFW_KEY_Z, GLFW.GLFW_KEY_X, GLFW.GLFW_KEY_C, GLFW.GLFW_KEY_V, GLFW.GLFW_KEY_B
+            InputConstants.KEY_Z,
+            InputConstants.KEY_X,
+            InputConstants.KEY_C,
+            InputConstants.KEY_V,
+            InputConstants.KEY_B
     };
+
 
     public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(AbilityApi.id("abilities"));
     private static final KeyMapping[] SLOTS = new KeyMapping[SLOT_COUNT];
@@ -33,7 +37,7 @@ public final class AbilityKeys {
             if (SLOTS[i] != null) continue;
             SLOTS[i] = new KeyMapping(
                     "key." + AbilityApi.MOD_ID + ".ability_slot_" + (i + 1),
-                    InputConstants.Type.KEYSYM,
+                    InputConstants.Type.KEYBOARD,
                     DEFAULT_KEYS[i],
                     CATEGORY);
             registrar.accept(SLOTS[i]);

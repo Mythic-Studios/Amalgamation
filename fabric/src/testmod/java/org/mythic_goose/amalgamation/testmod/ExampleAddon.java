@@ -137,7 +137,7 @@ public class ExampleAddon implements AbilityInitializer {
 
         Vec3 look = player.getLookAngle();
         player.setDeltaMovement(look.x * 1.6, Math.max(look.y * 1.6, 0.25), look.z * 1.6);
-        player.hurtMarked = true; // tells the client about the new velocity
+        player.syncVelocity = true; // tells the client about the new velocity
         player.resetFallDistance();
 
         level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.2, player.getZ(),

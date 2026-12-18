@@ -36,7 +36,7 @@ public abstract class FixToolTipMixin {
     private Matrix3x2fStack pose;
 
     @ModifyVariable(
-            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V",
+            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V",
             at = @At(value = "HEAD"),
             index = 2,
             argsOnly = true
@@ -49,11 +49,20 @@ public abstract class FixToolTipMixin {
     }
 
     @Inject(
-            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V",
+            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V",
             at = @At(value = "HEAD"),
             cancellable = true
     )
-    public void fixAndReplace(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, CallbackInfo ci) {
+    public void fixAndReplace(
+            Font font,
+            List<ClientTooltipComponent> lines,
+            int xo,
+            int yo,
+            ClientTooltipPositioner positioner,
+            @Nullable Identifier style,
+            boolean extraSpaceAfterFirstLine,
+            CallbackInfo ci
+    ) {
         TooltipHelper.newFix(lines, font, xo, guiWidth());
 
         int textWidth = 0;

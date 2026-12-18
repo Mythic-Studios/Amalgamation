@@ -6,6 +6,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -69,7 +70,7 @@ public class AbilityInjectionItem extends Item {
         }
 
         held.consume(1, player);
-        if (!player.getInventory().add(empty)) player.drop(empty, false);
+        if (!player.getInventory().add(empty)) player.drop(empty, false, Prediction.SERVER_ONLY);
         return InteractionResult.SUCCESS;
     }
 }
